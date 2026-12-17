@@ -1,0 +1,6 @@
+{
+  "name": "Julio Jorge Personal",
+  "description": "Treinos e consultorias de alta performance com Julio Jorge Personal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
