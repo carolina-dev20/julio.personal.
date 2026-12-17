@@ -172,7 +172,6 @@ button,a,input,select{font:inherit;color:inherit}
   background-color:rgba(49,21,8,.6);
 }
 .plan[data-plan="core"] .ph{background:url("/src/assets/images/plano-consultoria.jpg") center 20% / cover no-repeat}
-.plan[data-plan="pro"] .ph{background:url("/src/assets/images/plano-hibrido.jpg") center 20% / cover no-repeat}
 .plan[data-plan="elite"] .ph{background:url("/src/assets/images/plano-individual.jpg") center 20% / cover no-repeat}
 .plan[data-plan="elite"]{z-index:2}
 .plan[data-plan="dupla"] .ph{background:url("/src/assets/images/plano-dupla.jpg") center 15% / cover no-repeat}
@@ -722,15 +721,13 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
         <div class="ph"></div>
         <h4>Consultoria</h4>
         <div class="sub">Treino online</div>
-        <p>Planilha personalizada no app, vídeos e ajustes semanais.</p>
-        <a href="#orcamento?plano=Consultoria" class="pbtn apr" data-choose="Consultoria">Solicitar Orçamento</a>
-      </div>
-      <div class="plan glass" data-plan="pro">
-        <div class="ph"></div>
-        <h4>Híbrido</h4>
-        <div class="sub">Presencial + App</div>
-        <p>Sessões técnicas presenciais combinadas com periodização completa.</p>
-        <a href="#orcamento?plano=H%C3%ADbrido" class="pbtn out" data-choose="Híbrido">Solicitar Orçamento</a>
+        <ul class="feats">
+          <li>Avaliação inicial e anamnese completa</li>
+          <li>Treino personalizado no app com vídeos dos exercícios</li>
+          <li>Ajustes periódicos conforme a sua evolução</li>
+          <li>Suporte para dúvidas direto pelo WhatsApp</li>
+        </ul>
+        <a href="#orcamento?plano=Consultoria" class="pbtn out" data-choose="Consultoria">Solicitar Orçamento</a>
       </div>
       <div class="plan glass" data-plan="elite">
         <div class="ph" role="img" aria-label="Personal VIP"></div>
@@ -1146,7 +1143,7 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
       return {
         open: true,
         goal: hp.get('objetivo') || searchParams.get('objetivo') || 'Hipertrofia',
-        plan: hp.get('plano') || searchParams.get('plano') || 'Híbrido'
+        plan: hp.get('plano') || searchParams.get('plano') || 'Personal VIP'
       };
     }
     syncSocialLinks();
@@ -1154,7 +1151,7 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
       return {
         open: true,
         goal: searchParams.get('objetivo') || 'Hipertrofia',
-        plan: searchParams.get('plano') || 'Híbrido'
+        plan: searchParams.get('plano') || 'Personal VIP'
       };
     }
     return { open: false };
@@ -1192,7 +1189,7 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
   }
 
   function openQuoteModal(opts = {}) {
-    const selectedPlan = opts.plan || 'Híbrido';
+    const selectedPlan = opts.plan || 'Personal VIP';
     const selectedGoal = opts.goal || 'Hipertrofia';
     const nextHash = buildQuoteHash({ goal: selectedGoal, plan: selectedPlan });
     if (window.location.hash !== nextHash) {
@@ -1217,7 +1214,6 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
         <label class="modal-field"><span>Modalidade / Plano</span>
           <select id="qPlan">
             <option value="Consultoria — Treino online" ${selectedPlan === 'Consultoria' ? 'selected' : ''}>Consultoria — Treino online</option>
-            <option value="Híbrido — Presencial + App" ${selectedPlan === 'Híbrido' ? 'selected' : ''}>Híbrido — Presencial + App</option>
             <option value="Personal VIP — Atenção exclusiva" ${selectedPlan === 'Personal VIP' ? 'selected' : ''}>Personal VIP — Atenção exclusiva</option>
             <option value="Em Dupla — Treino compartilhado" ${selectedPlan === 'Em Dupla' ? 'selected' : ''}>Em Dupla — Treino compartilhado</option>
           </select>
@@ -1332,7 +1328,7 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
       <div class="search-list">
         <button type="button" class="search-item" data-jump="0"><span>Entrada &amp; Apresentação</span><small>Início</small></button>
         <button type="button" class="search-item" data-jump="4.9"><span>Hipertrofia, Emagrecimento &amp; Saúde</span><small>Objetivos</small></button>
-        <button type="button" class="search-item" data-jump="7.1"><span>Consultoria, Híbrido &amp; VIP</span><small>Planos</small></button>
+        <button type="button" class="search-item" data-jump="7.1"><span>Consultoria, Personal VIP &amp; Em Dupla</span><small>Planos</small></button>
         <button type="button" class="search-item" data-jump="8.4"><span>Sobre Julio Personal &amp; Trajetória</span><small>Sobre</small></button>
         <button type="button" class="search-item" data-jump="9.9"><span>Depoimentos, Resultados &amp; Redes</span><small>Resultados</small></button>
         <button type="button" class="search-item" id="searchQuote"><span>Solicitar Orçamento Personalizado</span><small>Orçamento</small></button>
@@ -1677,8 +1673,8 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
     if (tight) plans.style.transform = `translate(${VX0.toFixed(2)}px, 210px)`;
     else plans.style.transform = `translate(${((tight ? VX0 : fx(250, pw * pfit, 20)) - pOut * 40).toFixed(2)}px, ${((tight ? 210 : 250) + pOut * 60 + (1 - pfit) * 120).toFixed(2)}px) scale(${(pfit * (1 - pOut * 0.45)).toFixed(4)})`;
 
-    const t0s = [6.1, 6.22, 6.34, 6.46, 6.58];
-    const scs = [0.78, 0.89, 1, 1, 1];
+    const t0s = [6.1, 6.25, 6.4];
+    const scs = [0.9, 1, 1];
     const pFadeOut = 1 - lin(T, 7.6, 7.95);
     for (let i = 0; i < planCards.length; i++) {
       const k = easeOut(lin(T, t0s[i], t0s[i] + 0.3));
