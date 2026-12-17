@@ -173,9 +173,8 @@ button,a,input,select{font:inherit;color:inherit}
 }
 .plan[data-plan="core"] .ph{background:url("/src/assets/images/plano-consultoria.jpg") center 20% / cover no-repeat}
 .plan[data-plan="pro"] .ph{background:url("/src/assets/images/plano-hibrido.jpg") center 20% / cover no-repeat}
-.plan[data-plan="elite"] .ph{background:url("/src/assets/images/plano-vip.jpg") center 20% / cover no-repeat}
+.plan[data-plan="elite"] .ph{background:url("/src/assets/images/plano-individual.jpg") center 20% / cover no-repeat}
 .plan[data-plan="elite"]{z-index:2}
-.plan[data-plan="individual"] .ph{background:url("/src/assets/images/plano-individual.jpg") center 20% / cover no-repeat}
 .plan[data-plan="dupla"] .ph{background:url("/src/assets/images/plano-dupla.jpg") center 15% / cover no-repeat}
 .plan .feats{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:5px}
 .plan .feats li{position:relative;padding-left:16px;font-size:11.5px;line-height:1.35;color:rgba(255,255,255,.75)}
@@ -193,7 +192,7 @@ button,a,input,select{font:inherit;color:inherit}
 .plan .pbtn.out{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7)}
 .plan .pbtn.out:hover{background:rgba(255,255,255,.1)}
 .plan[data-plan="elite"].lift{
-  transform:perspective(1200px) rotateY(-6deg) translateY(-20px) scale(1.4) !important;
+  transform:perspective(1200px) rotateY(-6deg) translateY(-12px) scale(1.12) !important;
   transform-origin:30% 100%;z-index:6;
 }
 .plans-track{display:contents}
@@ -734,15 +733,8 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
         <a href="#orcamento?plano=H%C3%ADbrido" class="pbtn out" data-choose="Híbrido">Solicitar Orçamento</a>
       </div>
       <div class="plan glass" data-plan="elite">
-        <div class="ph"></div>
+        <div class="ph" role="img" aria-label="Personal VIP"></div>
         <h4>Personal VIP</h4>
-        <div class="sub">Acompanhamento total</div>
-        <p>Treino individual lado a lado, avaliação física e suporte diário.</p>
-        <a href="#orcamento?plano=Personal%20VIP" class="pbtn apr" data-choose="Personal VIP">Solicitar Orçamento</a>
-      </div>
-      <div class="plan glass" data-plan="individual">
-        <div class="ph" role="img" aria-label="Treino individual"></div>
-        <h4>Individual</h4>
         <div class="sub">Atenção exclusiva</div>
         <ul class="feats">
           <li>Frequência adaptável (de 2x a 5x na semana)</li>
@@ -751,7 +743,7 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
           <li>Máximo foco na intensidade correta do seu treino</li>
           <li>Ajustes instantâneos de carga e execução</li>
         </ul>
-        <a href="#orcamento?plano=Individual" class="pbtn out" data-choose="Individual">Consultar Vagas</a>
+        <a href="#orcamento?plano=Personal%20VIP" class="pbtn apr" data-choose="Personal VIP">Consultar Vagas</a>
       </div>
       <div class="plan glass" data-plan="dupla">
         <div class="ph" role="img" aria-label="Treino em dupla"></div>
@@ -764,7 +756,7 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
           <li>Mesma qualidade técnica e olhar atento aos detalhes</li>
           <li>Excelente relação de custo-benefício para ambos</li>
         </ul>
-        <a href="#orcamento?plano=Em%20Dupla" class="pbtn apr" data-choose="Em Dupla">Consultar Vagas</a>
+        <a href="#orcamento?plano=Em%20Dupla" class="pbtn out" data-choose="Em Dupla">Consultar Vagas</a>
       </div>
       </div>
       <div class="car-dots" id="planDots" aria-label="Navegar entre os planos"></div>
@@ -1226,8 +1218,7 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
           <select id="qPlan">
             <option value="Consultoria — Treino online" ${selectedPlan === 'Consultoria' ? 'selected' : ''}>Consultoria — Treino online</option>
             <option value="Híbrido — Presencial + App" ${selectedPlan === 'Híbrido' ? 'selected' : ''}>Híbrido — Presencial + App</option>
-            <option value="Personal VIP — Acompanhamento total" ${selectedPlan === 'Personal VIP' ? 'selected' : ''}>Personal VIP — Acompanhamento total</option>
-            <option value="Individual — Atenção exclusiva" ${selectedPlan === 'Individual' ? 'selected' : ''}>Individual — Atenção exclusiva</option>
+            <option value="Personal VIP — Atenção exclusiva" ${selectedPlan === 'Personal VIP' ? 'selected' : ''}>Personal VIP — Atenção exclusiva</option>
             <option value="Em Dupla — Treino compartilhado" ${selectedPlan === 'Em Dupla' ? 'selected' : ''}>Em Dupla — Treino compartilhado</option>
           </select>
         </label>
