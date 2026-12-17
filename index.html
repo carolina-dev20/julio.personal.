@@ -207,11 +207,11 @@ button,a,input,select{font:inherit;color:inherit}
 }
 #plans.tight .plans-track::-webkit-scrollbar{display:none}
 #plans.tight .plan{
-  flex:0 0 80%;margin-right:0;scroll-snap-align:center;
+  flex:0 0 100%;margin-right:0;scroll-snap-align:center;scroll-snap-stop:always;
   display:flex;flex-direction:column;
 }
 #plans.tight .plan{transition:none}
-#plans.tight .plan .ph{flex:1 1 auto;min-height:150px}
+#plans.tight .plan .ph{flex:1 1 auto;min-height:190px;background-position:center top !important}
 #plans.tight .car-dots{display:flex}
 
 /* Carousel dots */
@@ -377,7 +377,8 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
   margin-top:calc(26 * var(--u));font-size:calc(12 * var(--u));letter-spacing:.14em;text-transform:uppercase;
   color:rgba(255,255,255,.75);font-weight:500;text-shadow:0 2px 10px rgba(0,0,0,.7);
 }
-#s2 .credit strong{color:var(--apricot);font-weight:700}
+#s2 .credit a{color:var(--apricot);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(232,180,138,.5)}
+#s2 .credit a:hover{color:#fff;border-color:#fff}
 
 /* About Julio Section */
 #about{
@@ -491,7 +492,7 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
   border:1px solid rgba(232,180,138,.22);background:rgba(21,11,4,.58);
 }
 .test-photo img{
-  display:block;width:100%;height:auto;aspect-ratio:300/345;object-fit:cover;object-position:center top;
+  display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;object-position:center;background:#140a04;
 }
 .test-photo-tag{
   padding:calc(3 * var(--u)) calc(9 * var(--u));border-radius:999px;
@@ -636,7 +637,7 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
   }
   .test-grid::-webkit-scrollbar{display:none}
   .test-grid{position:relative}
-  .test-photo{flex:0 0 72%;scroll-snap-align:center}
+  .test-photo{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always}
   #testDots{display:flex;margin:calc(-2 * var(--u)) 0 calc(10 * var(--u))}
   .test-photo-tag{font-size:calc(8.5 * var(--u))}
   .test-photo figcaption{padding:calc(7 * var(--u)) calc(10 * var(--u));font-size:calc(9.5 * var(--u))}
@@ -832,22 +833,22 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
 
     <div class="test-grid">
       <figure class="test-photo">
-        <img src="/src/assets/images/resultado-1.jpg" alt="Aluna antes e depois do acompanhamento com Julio Jorge Personal" loading="lazy" width="300" height="345">
+        <img src="/src/assets/images/resultado-1.jpg" alt="Aluna antes e depois do acompanhamento com Julio Jorge Personal" loading="lazy" width="750" height="905">
         <figcaption><span class="test-photo-tag">Antes &amp; Depois</span>Transformação real</figcaption>
       </figure>
 
       <figure class="test-photo">
-        <img src="/src/assets/images/resultado-2.jpg" alt="Aluna antes e depois do acompanhamento com Julio Jorge Personal" loading="lazy" width="285" height="328">
+        <img src="/src/assets/images/resultado-2.jpg" alt="Aluna antes e depois do acompanhamento com Julio Jorge Personal" loading="lazy" width="712" height="959">
         <figcaption><span class="test-photo-tag">Antes &amp; Depois</span>Transformação real</figcaption>
       </figure>
 
       <figure class="test-photo">
-        <img src="/src/assets/images/resultado-3.jpg" alt="Aluno antes, em 07/2025, e depois, em 07/2026, do acompanhamento com Julio Jorge Personal" loading="lazy" width="332" height="382">
+        <img src="/src/assets/images/resultado-3.jpg" alt="Aluno antes, em 07/2025, e depois, em 07/2026, do acompanhamento com Julio Jorge Personal" loading="lazy" width="800" height="811">
         <figcaption><span class="test-photo-tag">Antes &amp; Depois</span>1 ano de acompanhamento</figcaption>
       </figure>
 
       <figure class="test-photo">
-        <img src="/src/assets/images/resultado-4.jpg" alt="Aluno antes, com 128 kg em 10/01/2025, e depois, com 89 kg em 15/02/2026, do acompanhamento com Julio Jorge Personal" loading="lazy" width="600" height="690">
+        <img src="/src/assets/images/resultado-4.jpg" alt="Aluno antes, com 128 kg em 10/01/2025, e depois, com 89 kg em 15/02/2026, do acompanhamento com Julio Jorge Personal" loading="lazy" width="800" height="936">
         <figcaption><span class="test-photo-tag">Antes &amp; Depois</span>-39 kg em 13 meses</figcaption>
       </figure>
     </div>
@@ -885,7 +886,7 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
     <p class="lead">Monte seu protocolo e receba<br>uma proposta sob medida.</p>
     <h2>ORÇAMENTO<br>SOB MEDIDA</h2>
     <a href="#orcamento" class="pill" id="s2Cta">Solicitar Orçamento</a>
-    <p class="credit">Site feito por <strong>Forx Digital</strong></p>
+    <p class="credit">Site feito por <a href="https://www.forxdigital.com.br/" target="_blank" rel="noopener">Forx Digital</a></p>
   </div>
 </div>
 
@@ -1079,7 +1080,8 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
   });
 
   // Elite card lift
-  setupCarouselDots(document.getElementById('plansTrack'), document.getElementById('planDots'), planCards);
+  const planDotsEl = document.getElementById('planDots');
+  setupCarouselDots(document.getElementById('plansTrack'), planDotsEl, planCards);
   eliteCard.addEventListener('mouseenter', () => {
     const T = p * REEL_MAX;
     if (!tight && T > 6.4 && T < 7.4) eliteCard.classList.add('lift');
@@ -1700,6 +1702,7 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
     }
     const plansActive = T > 6.4 && T < 7.4;
     plans.style.pointerEvents = plansActive ? 'auto' : 'none';
+    planDotsEl.style.visibility = tight && T > 6.2 && T < 7.7 ? 'visible' : 'hidden';
     if (!plansActive) eliteCard.classList.remove('lift');
 
     // 7. Sobre Julio Personal (with portrait photo)
