@@ -171,10 +171,15 @@ button,a,input,select{font:inherit;color:inherit}
   background-repeat:no-repeat;
   background-color:rgba(49,21,8,.6);
 }
-.plan[data-plan="core"] .ph{background-position:0% 0%}
-.plan[data-plan="pro"] .ph{background-position:100% 0%}
-.plan[data-plan="elite"] .ph{background-position:0% 100%}
+.plan[data-plan="core"] .ph{background:url("/src/assets/images/plano-consultoria.jpg") center 20% / cover no-repeat}
+.plan[data-plan="pro"] .ph{background:url("/src/assets/images/plano-hibrido.jpg") center 20% / cover no-repeat}
+.plan[data-plan="elite"] .ph{background:url("/src/assets/images/plano-vip.jpg") center 20% / cover no-repeat}
 .plan[data-plan="elite"]{z-index:2}
+.plan[data-plan="individual"] .ph{background:url("/src/assets/images/plano-individual.jpg") center 20% / cover no-repeat}
+.plan[data-plan="dupla"] .ph{background:url("/src/assets/images/plano-dupla.jpg") center 15% / cover no-repeat}
+.plan .feats{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:5px}
+.plan .feats li{position:relative;padding-left:16px;font-size:11.5px;line-height:1.35;color:rgba(255,255,255,.75)}
+.plan .feats li::before{content:"\2713";position:absolute;left:0;top:0;color:var(--apricot);font-weight:700}
 .plan h4{margin:12px 0 4px;font-weight:800;font-size:22px;line-height:1.05}
 .plan .sub{font-size:11px;letter-spacing:.14em;color:var(--apricot);font-weight:600;text-transform:uppercase;margin-bottom:6px}
 .plan p{margin:0 0 12px;font-size:12.5px;line-height:1.45;font-weight:400;color:rgba(255,255,255,.75)}
@@ -189,10 +194,33 @@ button,a,input,select{font:inherit;color:inherit}
 .plan .pbtn.out:hover{background:rgba(255,255,255,.1)}
 .plan[data-plan="elite"].lift{
   transform:perspective(1200px) rotateY(-6deg) translateY(-20px) scale(1.4) !important;
-  transform-origin:30% 100%;
+  transform-origin:30% 100%;z-index:6;
 }
-#plans.tight .plan{margin-right:-150px}
-#plans.tight .plan[data-plan="pro"]{z-index:1}
+.plans-track{display:contents}
+#plans .car-dots{display:none}
+/* Mobile: plans become a swipe carousel */
+#plans.tight{flex-direction:column;align-items:stretch;perspective:none}
+#plans.tight .plans-track{
+  position:relative;display:flex;align-items:stretch;gap:12px;
+  overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  scrollbar-width:none;padding:4px 20px 8px;scroll-padding:0 20px;
+}
+#plans.tight .plans-track::-webkit-scrollbar{display:none}
+#plans.tight .plan{
+  flex:0 0 80%;margin-right:0;scroll-snap-align:center;
+  display:flex;flex-direction:column;
+}
+#plans.tight .plan{transition:none}
+#plans.tight .plan .ph{flex:1 1 auto;min-height:150px}
+#plans.tight .car-dots{display:flex}
+
+/* Carousel dots */
+.car-dots{justify-content:center;gap:8px;padding-top:6px}
+.car-dots button{
+  width:8px;height:8px;border-radius:999px;border:none;padding:0;cursor:pointer;
+  background:rgba(255,255,255,.35);transition:width .3s var(--ease),background .3s ease;
+}
+.car-dots button.active{width:22px;background:var(--apricot)}
 
 /* Nav */
 header.nav{
@@ -332,6 +360,25 @@ button.dot{
 }
 button.dot:hover{transform:scale(1.1);background:#f0c39f}
 
+/* Floating WhatsApp button */
+.wa-float{
+  position:fixed;right:calc(18 * var(--u));bottom:calc(80 * var(--u));z-index:20;
+  width:calc(52 * var(--u));height:calc(52 * var(--u));min-width:44px;min-height:44px;
+  border-radius:50%;background:var(--apricot);color:#2a1406;
+  display:flex;align-items:center;justify-content:center;text-decoration:none;
+  box-shadow:0 10px 28px rgba(0,0,0,.45);
+  transition:transform .25s var(--ease),background .2s ease;
+}
+.wa-float:hover{transform:scale(1.08);background:#f0c39f}
+.wa-float svg{width:55%;height:55%}
+
+/* Credit */
+#s2 .credit{
+  margin-top:calc(26 * var(--u));font-size:calc(12 * var(--u));letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(255,255,255,.75);font-weight:500;text-shadow:0 2px 10px rgba(0,0,0,.7);
+}
+#s2 .credit strong{color:var(--apricot);font-weight:700}
+
 /* About Julio Section */
 #about{
   position:fixed;left:50%;top:50%;z-index:14;
@@ -349,7 +396,7 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
   background:rgba(49,21,8,.7);
 }
 .about-photo img{
-  width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;
+  width:100%;height:100%;object-fit:cover;object-position:70% 0%;display:block;
 }
 .about-kicker{
   font-size:calc(12 * var(--u));letter-spacing:.16em;text-transform:uppercase;
@@ -415,7 +462,7 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
   margin:0;font-size:calc(13.5 * var(--u));color:rgba(255,255,255,.74);max-width:calc(360 * var(--u));line-height:1.4;
 }
 .test-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:calc(14 * var(--u));
+  display:grid;grid-template-columns:repeat(4,1fr);gap:calc(14 * var(--u));
   margin:calc(18 * var(--u)) 0;
 }
 .test-card{
@@ -439,11 +486,29 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
   margin:0 0 calc(14 * var(--u));font-size:calc(13.5 * var(--u));line-height:1.48;
   color:rgba(255,255,255,.86);font-weight:400;flex:1;
 }
+.test-photo{
+  position:relative;margin:0;border-radius:calc(12 * var(--u));overflow:hidden;
+  border:1px solid rgba(232,180,138,.22);background:rgba(21,11,4,.58);
+}
+.test-photo img{
+  display:block;width:100%;height:auto;aspect-ratio:300/345;object-fit:cover;object-position:center top;
+}
+.test-photo-tag{
+  padding:calc(3 * var(--u)) calc(9 * var(--u));border-radius:999px;
+  background:var(--apricot);color:#1a0d04;font-size:calc(10 * var(--u));font-weight:700;letter-spacing:.08em;
+}
+.test-photo figcaption{
+  display:flex;align-items:center;gap:calc(10 * var(--u));flex-wrap:wrap;
+  padding:calc(10 * var(--u)) calc(14 * var(--u));
+  font-size:calc(11 * var(--u));letter-spacing:.08em;text-transform:uppercase;
+  color:var(--apricot);font-weight:600;
+}
 .test-author strong{display:block;font-size:calc(13.5 * var(--u));font-weight:600;color:#fff}
 .test-author span{
   display:block;margin-top:calc(2 * var(--u));font-size:calc(11 * var(--u));
   letter-spacing:.08em;text-transform:uppercase;color:var(--apricot);font-weight:600;
 }
+#testDots{display:none}
 .test-foot{
   display:flex;align-items:center;justify-content:space-between;gap:calc(12 * var(--u));flex-wrap:wrap;
   padding-top:calc(14 * var(--u));border-top:1px solid rgba(232,180,138,.16);
@@ -549,6 +614,7 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
   #prev{left:calc(12 * var(--u))}
   #next{right:calc(12 * var(--u))}
   button.dot{width:calc(26 * var(--u));height:calc(26 * var(--u));right:calc(16 * var(--u));bottom:calc(18 * var(--u))}
+  .wa-float{right:calc(12 * var(--u));bottom:calc(60 * var(--u))}
   #about{width:calc(354 * var(--u))}
   .about-card{grid-template-columns:1fr;gap:calc(14 * var(--u));padding:calc(16 * var(--u))}
   .about-photo{aspect-ratio:16 / 10}
@@ -564,7 +630,16 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
   .test-wrap{padding:calc(14 * var(--u))}
   .test-head h2{font-size:calc(21 * var(--u))}
   .test-sub{display:none}
-  .test-grid{grid-template-columns:1fr;gap:calc(8 * var(--u));margin:calc(10 * var(--u)) 0}
+  .test-grid{
+    display:flex;gap:calc(8 * var(--u));margin:calc(10 * var(--u)) 0;
+    overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+  }
+  .test-grid::-webkit-scrollbar{display:none}
+  .test-grid{position:relative}
+  .test-photo{flex:0 0 72%;scroll-snap-align:center}
+  #testDots{display:flex;margin:calc(-2 * var(--u)) 0 calc(10 * var(--u))}
+  .test-photo-tag{font-size:calc(8.5 * var(--u))}
+  .test-photo figcaption{padding:calc(7 * var(--u)) calc(10 * var(--u));font-size:calc(9.5 * var(--u))}
   .test-card{padding:calc(10 * var(--u)) calc(12 * var(--u))}
   .test-metric{display:flex;align-items:baseline;gap:calc(8 * var(--u));padding-bottom:calc(5 * var(--u));margin-bottom:calc(5 * var(--u))}
   .test-metric strong{font-size:calc(19 * var(--u))}
@@ -642,6 +717,7 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
     </div>
 
     <div id="plans">
+      <div class="plans-track" id="plansTrack">
       <div class="plan glass" data-plan="core">
         <div class="ph"></div>
         <h4>Consultoria</h4>
@@ -663,6 +739,34 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
         <p>Treino individual lado a lado, avaliação física e suporte diário.</p>
         <a href="#orcamento?plano=Personal%20VIP" class="pbtn apr" data-choose="Personal VIP">Solicitar Orçamento</a>
       </div>
+      <div class="plan glass" data-plan="individual">
+        <div class="ph" role="img" aria-label="Treino individual"></div>
+        <h4>Individual</h4>
+        <div class="sub">Atenção exclusiva</div>
+        <ul class="feats">
+          <li>Frequência adaptável (de 2x a 5x na semana)</li>
+          <li>Correção de postura e biomecânica em tempo real</li>
+          <li>Segurança total e prevenção ativa contra lesões</li>
+          <li>Máximo foco na intensidade correta do seu treino</li>
+          <li>Ajustes instantâneos de carga e execução</li>
+        </ul>
+        <a href="#orcamento?plano=Individual" class="pbtn out" data-choose="Individual">Consultar Vagas</a>
+      </div>
+      <div class="plan glass" data-plan="dupla">
+        <div class="ph" role="img" aria-label="Treino em dupla"></div>
+        <h4>Em Dupla</h4>
+        <div class="sub">Treino compartilhado</div>
+        <ul class="feats">
+          <li>Frequência adaptável (de 2x a 5x na semana)</li>
+          <li>Treine acompanhado de um amigo ou parceiro(a)</li>
+          <li>Mais dinamismo, parceria e motivação conjunta</li>
+          <li>Mesma qualidade técnica e olhar atento aos detalhes</li>
+          <li>Excelente relação de custo-benefício para ambos</li>
+        </ul>
+        <a href="#orcamento?plano=Em%20Dupla" class="pbtn apr" data-choose="Em Dupla">Consultar Vagas</a>
+      </div>
+      </div>
+      <div class="car-dots" id="planDots" aria-label="Navegar entre os planos"></div>
     </div>
   </div>
 </div>
@@ -696,7 +800,7 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
 <section id="about" aria-label="Sobre Julio Jorge Personal">
   <div class="about-card glass">
     <div class="about-photo">
-      <img src="/src/assets/images/julio_personal_portrait_1797456230088.jpg" alt="Julio Jorge Personal Trainer" referrerpolicy="no-referrer">
+      <img src="/src/assets/images/julio-jorge-personal.jpg" alt="Julio Jorge, personal trainer" referrerpolicy="no-referrer">
     </div>
     <div class="about-info">
       <div class="about-kicker">Sobre o Treinador</div>
@@ -727,42 +831,28 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
     </div>
 
     <div class="test-grid">
-      <article class="test-card">
-        <div class="test-metric">
-          <strong>+6,5 kg</strong>
-          <span>de massa magra em 5 meses</span>
-        </div>
-        <p class="test-quote">“Treinava há anos sem sair do lugar. Com a periodização do Julio e os ajustes nos vídeos, bati minhas maiores cargas e ganhei volume sem perder definição.”</p>
-        <div class="test-author">
-          <strong>Rafael Mendes</strong>
-          <span>Hipertrofia • Híbrido</span>
-        </div>
-      </article>
+      <figure class="test-photo">
+        <img src="/src/assets/images/resultado-1.jpg" alt="Aluna antes e depois do acompanhamento com Julio Jorge Personal" loading="lazy" width="300" height="345">
+        <figcaption><span class="test-photo-tag">Antes &amp; Depois</span>Transformação real</figcaption>
+      </figure>
 
-      <article class="test-card">
-        <div class="test-metric">
-          <strong>-11 kg</strong>
-          <span>e -9 cm de cintura em 16 semanas</span>
-        </div>
-        <p class="test-quote">“O diferencial foi ter um treino que cabia na minha rotina de 45 minutos. Emagreci com constância, sem dietas malucas e com muito mais disposição.”</p>
-        <div class="test-author">
-          <strong>Camila Duarte</strong>
-          <span>Emagrecimento • Consultoria</span>
-        </div>
-      </article>
+      <figure class="test-photo">
+        <img src="/src/assets/images/resultado-2.jpg" alt="Aluna antes e depois do acompanhamento com Julio Jorge Personal" loading="lazy" width="285" height="328">
+        <figcaption><span class="test-photo-tag">Antes &amp; Depois</span>Transformação real</figcaption>
+      </figure>
 
-      <article class="test-card">
-        <div class="test-metric">
-          <strong>+40%</strong>
-          <span>de força e zero dor lombar</span>
-        </div>
-        <p class="test-quote">“Cheguei travado pela rotina de escritório. Em três meses recuperei a mobilidade, eliminei o desconforto nas costas e voltei a treinar pesado.”</p>
-        <div class="test-author">
-          <strong>Thiago Almeida</strong>
-          <span>Saúde • Personal VIP</span>
-        </div>
-      </article>
+      <figure class="test-photo">
+        <img src="/src/assets/images/resultado-3.jpg" alt="Aluno antes, em 07/2025, e depois, em 07/2026, do acompanhamento com Julio Jorge Personal" loading="lazy" width="332" height="382">
+        <figcaption><span class="test-photo-tag">Antes &amp; Depois</span>1 ano de acompanhamento</figcaption>
+      </figure>
+
+      <figure class="test-photo">
+        <img src="/src/assets/images/resultado-4.jpg" alt="Aluno antes, com 128 kg em 10/01/2025, e depois, com 89 kg em 15/02/2026, do acompanhamento com Julio Jorge Personal" loading="lazy" width="600" height="690">
+        <figcaption><span class="test-photo-tag">Antes &amp; Depois</span>-39 kg em 13 meses</figcaption>
+      </figure>
     </div>
+
+    <div class="car-dots" id="testDots" aria-label="Navegar entre os resultados"></div>
 
     <div class="test-foot">
       <div class="test-socials">
@@ -774,13 +864,12 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
           </svg>
           <span id="igLabel">Instagram</span>
         </a>
-        <a id="waSocialLink" class="social-btn" href="https://wa.me/?text=Ol%C3%A1%20Julio%20Jorge!%20Vi%20seus%20resultados%20e%20quero%20saber%20mais%20sobre%20os%20treinos." target="_blank" rel="noopener noreferrer">
+        <a id="waSocialLink" class="social-btn" href="https://wa.me/5511954565814?text=Ol%C3%A1%20Julio%20Jorge!%20Vi%20seus%20resultados%20e%20quero%20saber%20mais%20sobre%20os%20treinos." target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
           </svg>
           <span>WhatsApp</span>
         </a>
-        <button type="button" class="social-edit" id="editSocialBtn">Configurar @ / WhatsApp</button>
       </div>
       <a href="#orcamento" class="about-btn-apr" id="testQuote">Quero Esse Resultado</a>
     </div>
@@ -796,6 +885,7 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
     <p class="lead">Monte seu protocolo e receba<br>uma proposta sob medida.</p>
     <h2>ORÇAMENTO<br>SOB MEDIDA</h2>
     <a href="#orcamento" class="pill" id="s2Cta">Solicitar Orçamento</a>
+    <p class="credit">Site feito por <strong>Forx Digital</strong></p>
   </div>
 </div>
 
@@ -812,6 +902,10 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
   <button type="button" id="dot0" aria-label="Slide 1"></button>
   <button type="button" id="dot1" aria-label="Slide 2"></button>
 </div>
+
+<a class="wa-float" href="https://wa.me/5511954565814?text=Ol%C3%A1%20Julio%20Jorge!%20Quero%20saber%20mais%20sobre%20os%20treinos." target="_blank" rel="noopener noreferrer" aria-label="Falar com Julio Jorge no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35zM12.05 21.5h-.01a9.43 9.43 0 0 1-4.8-1.32l-.35-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44a9.38 9.38 0 0 1 6.68 2.77 9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.45-9.45 9.45zm8.04-17.49A11.3 11.3 0 0 0 12.05.67C5.78.67.68 5.77.67 12.04c0 2 .52 3.96 1.52 5.69L.57 23.33l5.73-1.5a11.33 11.33 0 0 0 5.74 1.47h.01c6.26 0 11.37-5.1 11.37-11.37 0-3.04-1.18-5.9-3.33-8.04z"/></svg>
+</a>
 
 <button type="button" class="dot" id="beatDot" aria-label="Avançar para a próxima seção"></button>
 
@@ -877,6 +971,34 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
   const hero = document.getElementById('hero');
   const about = document.getElementById('about');
   const testimonials = document.getElementById('testimonials');
+
+  // Swipe carousels (mobile): dots follow the scroll and jump on tap
+  function setupCarouselDots(track, dotsEl, items) {
+    if (!track || !dotsEl || !items.length) return;
+    const dots = items.map((item, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Ir para o item ' + (i + 1));
+      b.addEventListener('click', () => {
+        track.scrollTo({ left: item.offsetLeft - (track.clientWidth - item.offsetWidth) / 2, behavior: 'smooth' });
+      });
+      dotsEl.appendChild(b);
+      return b;
+    });
+    const update = () => {
+      const mid = track.scrollLeft + track.clientWidth / 2;
+      let best = 0, bestD = Infinity;
+      items.forEach((item, i) => {
+        const d = Math.abs(item.offsetLeft + item.offsetWidth / 2 - mid);
+        if (d < bestD) { bestD = d; best = i; }
+      });
+      dots.forEach((d, i) => d.classList.toggle('active', i === best));
+    };
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update, { passive: true });
+    update();
+  }
+  setupCarouselDots(document.querySelector('#testimonials .test-grid'), document.getElementById('testDots'), Array.from(document.querySelectorAll('#testimonials .test-photo')));
   const igLink = document.getElementById('igLink');
   const igLabel = document.getElementById('igLabel');
   const waSocialLink = document.getElementById('waSocialLink');
@@ -957,9 +1079,10 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
   });
 
   // Elite card lift
+  setupCarouselDots(document.getElementById('plansTrack'), document.getElementById('planDots'), planCards);
   eliteCard.addEventListener('mouseenter', () => {
     const T = p * REEL_MAX;
-    if (T > 6.4 && T < 7.4) eliteCard.classList.add('lift');
+    if (!tight && T > 6.4 && T < 7.4) eliteCard.classList.add('lift');
   });
   eliteCard.addEventListener('mouseleave', () => {
     eliteCard.classList.remove('lift');
@@ -981,15 +1104,10 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
   const modalDesc = document.getElementById('modalDesc');
   const modalBody = document.getElementById('modalBody');
 
+  // WhatsApp oficial do Julio Jorge Personal: (11) 95456-5814
+  const WA_NUMBER = '5511954565814';
   function getSavedWhats() {
-    try { return localStorage.getItem('jj_whats') || ''; } catch (_) { return ''; }
-  }
-  function saveWhats(val) {
-    try {
-      const clean = (val || '').replace(/\D/g, '');
-      if (clean) localStorage.setItem('jj_whats', clean);
-      else localStorage.removeItem('jj_whats');
-    } catch (_) {}
+    return WA_NUMBER;
   }
   function getSavedIg() {
     try { return localStorage.getItem('jj_ig') || 'juliojorgepersonal'; } catch (_) { return 'juliojorgepersonal'; }
@@ -1013,8 +1131,6 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
     const params = new URLSearchParams();
     if (opts.goal) params.set('objetivo', opts.goal);
     if (opts.plan) params.set('plano', opts.plan);
-    const whats = (opts.whats || getSavedWhats()).replace(/\D/g, '');
-    if (whats) params.set('whats', whats);
     const ig = getSavedIg();
     if (ig && ig !== 'juliojorgepersonal') params.set('ig', ig);
     const qs = params.toString();
@@ -1024,16 +1140,12 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
   function parseQuoteRoute() {
     const hash = window.location.hash || '';
     const searchParams = new URLSearchParams(window.location.search || '');
-    const whatsFromUrl = (searchParams.get('whats') || '').replace(/\D/g, '');
-    if (whatsFromUrl) saveWhats(whatsFromUrl);
     const igFromUrl = searchParams.get('ig');
     if (igFromUrl) saveIg(igFromUrl);
 
     if (hash.startsWith('#orcamento')) {
       const idx = hash.indexOf('?');
       const hp = new URLSearchParams(idx >= 0 ? hash.slice(idx + 1) : '');
-      const whatsHash = (hp.get('whats') || '').replace(/\D/g, '');
-      if (whatsHash) saveWhats(whatsHash);
       const igHash = hp.get('ig');
       if (igHash) saveIg(igHash);
       syncSocialLinks();
@@ -1113,6 +1225,8 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
             <option value="Consultoria — Treino online" ${selectedPlan === 'Consultoria' ? 'selected' : ''}>Consultoria — Treino online</option>
             <option value="Híbrido — Presencial + App" ${selectedPlan === 'Híbrido' ? 'selected' : ''}>Híbrido — Presencial + App</option>
             <option value="Personal VIP — Acompanhamento total" ${selectedPlan === 'Personal VIP' ? 'selected' : ''}>Personal VIP — Acompanhamento total</option>
+            <option value="Individual — Atenção exclusiva" ${selectedPlan === 'Individual' ? 'selected' : ''}>Individual — Atenção exclusiva</option>
+            <option value="Em Dupla — Treino compartilhado" ${selectedPlan === 'Em Dupla' ? 'selected' : ''}>Em Dupla — Treino compartilhado</option>
           </select>
         </label>
         <label class="modal-field"><span>Frequência Desejada</span>
@@ -1175,7 +1289,6 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
       modalDesc.textContent = 'Revise seu resumo e clique abaixo para abrir no WhatsApp ou copiar o link do orçamento.';
       modalBody.innerHTML = `
         <pre class="quote-summary" id="quoteSummary"></pre>
-        <label class="modal-field"><span>WhatsApp de Destino (Personal — opcional com DDI/DDD)</span><input type="tel" id="trainerWhats" placeholder="5511999999999"></label>
         <div class="quote-actions">
           <a id="waLink" class="modal-submit" target="_blank" rel="noopener noreferrer">Enviar Orçamento no WhatsApp</a>
           <button type="button" class="modal-btn-out" id="copySummaryBtn">Copiar Resumo do Orçamento</button>
@@ -1184,15 +1297,8 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
       `;
 
       document.getElementById('quoteSummary').textContent = summaryText;
-      const trainerWhatsInput = document.getElementById('trainerWhats');
       const waLink = document.getElementById('waLink');
-      trainerWhatsInput.value = getSavedWhats();
-      waLink.href = buildWaHref(trainerWhatsInput.value);
-
-      trainerWhatsInput.addEventListener('input', () => {
-        saveWhats(trainerWhatsInput.value);
-        waLink.href = buildWaHref(trainerWhatsInput.value);
-      });
+      waLink.href = buildWaHref(WA_NUMBER);
 
       const copySummaryBtn = document.getElementById('copySummaryBtn');
       const copyQuoteLinkBtn = document.getElementById('copyQuoteLinkBtn');
@@ -1250,28 +1356,6 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
     document.getElementById('searchQuote').addEventListener('click', () => openQuoteModal());
   }
 
-  function openSocialModal() {
-    modalKicker.textContent = 'Links de Contato';
-    modalTitle.textContent = 'Instagram & WhatsApp';
-    modalDesc.textContent = 'Defina o @ do Instagram e o WhatsApp do Julio Personal para atualizar todos os links do site.';
-    modalBody.innerHTML = `
-      <form id="socialForm">
-        <label class="modal-field"><span>Instagram (@usuario)</span><input type="text" id="cfgIg" placeholder="@juliojorgepersonal"></label>
-        <label class="modal-field"><span>WhatsApp com DDI/DDD</span><input type="tel" id="cfgWhats" placeholder="5511999999999"></label>
-        <button type="submit" class="modal-submit">Salvar Links</button>
-      </form>
-    `;
-    document.getElementById('cfgIg').value = '@' + getSavedIg();
-    document.getElementById('cfgWhats').value = getSavedWhats();
-    modal.classList.add('show');
-    document.getElementById('socialForm').addEventListener('submit', e => {
-      e.preventDefault();
-      saveIg(document.getElementById('cfgIg').value);
-      saveWhats(document.getElementById('cfgWhats').value);
-      syncSocialLinks();
-      closeModal();
-    });
-  }
 
   document.getElementById('navCta').addEventListener('click', e => {
     e.preventDefault();
@@ -1294,7 +1378,6 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
     e.preventDefault();
     openQuoteModal();
   });
-  document.getElementById('editSocialBtn').addEventListener('click', openSocialModal);
   zones.querySelectorAll('.zone-explore').forEach(btn => {
     btn.addEventListener('click', () => scrollToBeat(7.1));
   });
@@ -1593,21 +1676,26 @@ button.dot:hover{transform:scale(1.1);background:#f0c39f}
 
     // 6. Membership plans fan
     const pOut = easeIn(lin(T, 7.35, 7.95));
-    const pw = tight ? 440 : 692;
-    const pfit = Math.min(1, (VW - 100) / pw);
+    const nPlans = planCards.length;
+    const pw = tight ? VW : 240 * nPlans - 14 * (nPlans - 1);
+    const pfit = tight ? 1 : Math.min(1, (VW - 100) / pw);
+    plans.style.width = tight ? pw + 'px' : '';
     plans.classList.toggle('tight', tight);
-    plans.style.transform = `translate(${(fx(250, pw * pfit, 20) - pOut * 40).toFixed(2)}px, ${(250 + pOut * 60 + (1 - pfit) * 120).toFixed(2)}px) scale(${(pfit * (1 - pOut * 0.45)).toFixed(4)})`;
+    if (tight) plans.style.transform = `translate(${VX0.toFixed(2)}px, 210px)`;
+    else plans.style.transform = `translate(${((tight ? VX0 : fx(250, pw * pfit, 20)) - pOut * 40).toFixed(2)}px, ${((tight ? 210 : 250) + pOut * 60 + (1 - pfit) * 120).toFixed(2)}px) scale(${(pfit * (1 - pOut * 0.45)).toFixed(4)})`;
 
-    const t0s = [6.15, 6.35, 6.75];
-    const scs = [0.78, 0.89, 1];
+    const t0s = [6.1, 6.22, 6.34, 6.46, 6.58];
+    const scs = [0.78, 0.89, 1, 1, 1];
     const pFadeOut = 1 - lin(T, 7.6, 7.95);
     for (let i = 0; i < planCards.length; i++) {
       const k = easeOut(lin(T, t0s[i], t0s[i] + 0.3));
       show(
         planCards[i],
         k * pFadeOut,
-        `perspective(1200px) rotateY(-16deg) translateY(${((1 - k) * 30).toFixed(2)}px) scale(${scs[i]})`,
-        (1 - k) * 12
+        tight
+          ? 'none'
+          : `perspective(1200px) rotateY(-16deg) translateY(${((1 - k) * 30).toFixed(2)}px) scale(${scs[i]})`,
+        tight ? 0 : (1 - k) * 12
       );
     }
     const plansActive = T > 6.4 && T < 7.4;
